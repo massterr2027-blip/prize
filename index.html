@@ -23,7 +23,7 @@
             align-items: center;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 1.5vh 2vw;
+            padding: 8px;
         }
 
         /* Фоновые звёзды */
@@ -64,7 +64,7 @@
 
         .heart-float {
             position: absolute;
-            font-size: clamp(16px, 2.5vh, 36px);
+            font-size: clamp(14px, 2vh, 28px);
             animation: floatUp linear infinite;
             opacity: 0.08;
         }
@@ -82,11 +82,11 @@
             z-index: 1;
             background: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(20px);
-            border-radius: min(4vh, 40px);
-            padding: clamp(12px, 2.5vh, 30px) clamp(16px, 3vw, 40px);
+            border-radius: min(3vh, 28px);
+            padding: clamp(10px, 2vh, 24px) clamp(12px, 2vw, 30px);
             width: 100%;
-            height: 96vh;
-            max-height: 800px;
+            height: 100%;
+            max-height: 100vh;
             border: 1px solid rgba(255, 255, 255, 0.15);
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             text-align: center;
@@ -100,14 +100,15 @@
         .header {
             flex-shrink: 0;
             width: 100%;
+            padding: 0 4px;
         }
 
         .header h1 {
-            font-size: clamp(20px, 4vh, 48px);
+            font-size: clamp(18px, 3.5vh, 40px);
             color: #fff;
             text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
             font-weight: 700;
-            line-height: 1.2;
+            line-height: 1.15;
         }
 
         .header h1 .highlight {
@@ -125,16 +126,16 @@
 
         .header p {
             color: rgba(255, 255, 255, 0.5);
-            font-size: clamp(11px, 1.8vh, 18px);
-            margin-top: 2px;
-            letter-spacing: 0.5px;
+            font-size: clamp(10px, 1.5vh, 16px);
+            margin-top: 1px;
+            letter-spacing: 0.3px;
         }
 
         .header .counter {
             color: rgba(255, 255, 255, 0.25);
-            font-size: clamp(10px, 1.4vh, 14px);
-            margin-top: 4px;
-            letter-spacing: 0.5px;
+            font-size: clamp(9px, 1.2vh, 13px);
+            margin-top: 2px;
+            letter-spacing: 0.3px;
         }
 
         .header .counter span {
@@ -142,14 +143,14 @@
             font-weight: 700;
         }
 
-        /* Колесо */
+        /* Колесо — увеличиваем на мобильных */
         .wheel-wrapper {
             position: relative;
-            width: min(100%, 55vh);
-            max-width: 500px;
+            width: min(85vw, 55vh, 480px);
+            max-width: 480px;
             aspect-ratio: 1 / 1;
             flex-shrink: 0;
-            margin: 0 auto;
+            margin: 4px auto;
         }
 
         .wheel-container {
@@ -175,7 +176,7 @@
         /* Стрелка на 12 часов */
         .pointer {
             position: absolute;
-            top: 0;
+            top: -4px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 10;
@@ -186,11 +187,11 @@
 
         .pointer-line {
             position: absolute;
-            top: -8px;
+            top: -4px;
             left: 50%;
             transform: translateX(-50%);
-            width: clamp(4px, 0.6vh, 7px);
-            height: clamp(8%, 10%, 12%);
+            width: clamp(3px, 0.5vh, 6px);
+            height: clamp(8%, 11%, 14%);
             background: linear-gradient(to bottom, #ff4757, #ff6b6b);
             border-radius: 0 0 3px 3px;
             box-shadow: 0 0 20px rgba(255, 107, 107, 0.6), 0 0 40px rgba(255, 107, 107, 0.3);
@@ -204,52 +205,52 @@
             transform: translateX(-50%);
             width: 0;
             height: 0;
-            border-left: clamp(10px, 1.5vh, 18px) solid transparent;
-            border-right: clamp(10px, 1.5vh, 18px) solid transparent;
-            border-bottom: clamp(16px, 2.5vh, 30px) solid #ff4757;
+            border-left: clamp(8px, 1.2vh, 16px) solid transparent;
+            border-right: clamp(8px, 1.2vh, 16px) solid transparent;
+            border-bottom: clamp(12px, 2vh, 26px) solid #ff4757;
             filter: drop-shadow(0 -5px 15px rgba(255, 71, 87, 0.5));
         }
 
         .pointer-dot {
             position: absolute;
-            top: -8px;
+            top: -4px;
             left: 50%;
             transform: translateX(-50%);
-            width: clamp(16px, 2.5vh, 32px);
-            height: clamp(16px, 2.5vh, 32px);
+            width: clamp(14px, 2.2vh, 28px);
+            height: clamp(14px, 2.2vh, 28px);
             background: radial-gradient(circle, #ffd93d, #f59e0b);
             border-radius: 50%;
-            border: 3px solid #fff;
+            border: 2px solid #fff;
             box-shadow: 0 0 30px rgba(255, 215, 0, 0.6), 0 0 60px rgba(255, 215, 0, 0.3);
             z-index: 11;
-            margin-top: clamp(12px, 2vh, 24px);
+            margin-top: clamp(10px, 1.8vh, 22px);
         }
 
         .pointer-label {
             position: absolute;
-            top: clamp(30px, 4.5vh, 55px);
+            top: clamp(24px, 4vh, 50px);
             left: 50%;
             transform: translateX(-50%);
             color: #ff6b6b;
-            font-size: clamp(8px, 1.2vh, 14px);
+            font-size: clamp(7px, 1vh, 12px);
             font-weight: 700;
             text-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
             letter-spacing: 1px;
             white-space: nowrap;
             background: rgba(0,0,0,0.3);
-            padding: 2px 10px;
-            border-radius: 10px;
+            padding: 1px 8px;
+            border-radius: 8px;
             backdrop-filter: blur(4px);
         }
 
-        /* Кнопка */
+        /* Кнопка — больше и удобнее */
         .btn-spin {
             background: linear-gradient(135deg, #f093fb, #f5576c);
             border: none;
             color: #fff;
-            font-size: clamp(16px, 2.5vh, 28px);
+            font-size: clamp(18px, 3vh, 28px);
             font-weight: 700;
-            padding: clamp(10px, 1.5vh, 18px) clamp(20px, 3vw, 50px);
+            padding: clamp(14px, 2.2vh, 22px) clamp(20px, 3vw, 50px);
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -257,9 +258,10 @@
             letter-spacing: 1px;
             flex-shrink: 0;
             width: 100%;
-            max-width: 350px;
+            max-width: 360px;
             position: relative;
             overflow: hidden;
+            touch-action: manipulation;
         }
 
         .btn-spin::after {
@@ -277,11 +279,6 @@
         @keyframes btnShine {
             0% { transform: translateX(-100%) rotate(45deg); }
             100% { transform: translateX(100%) rotate(45deg); }
-        }
-
-        .btn-spin:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 12px 40px rgba(245, 87, 108, 0.6);
         }
 
         .btn-spin:active {
@@ -312,7 +309,7 @@
             justify-content: center;
             align-items: center;
             animation: fadeIn 0.3s ease;
-            padding: 20px;
+            padding: 16px;
         }
 
         .modal-overlay.show {
@@ -326,9 +323,9 @@
 
         .modal {
             background: linear-gradient(135deg, #1a1a3e, #2d1b69);
-            border-radius: min(4vh, 40px);
-            padding: clamp(20px, 3.5vh, 45px) clamp(24px, 4vw, 50px);
-            max-width: min(90vw, 500px);
+            border-radius: min(3vh, 30px);
+            padding: clamp(20px, 3vh, 40px) clamp(20px, 3vw, 45px);
+            max-width: min(92vw, 480px);
             width: 100%;
             text-align: center;
             border: 2px solid rgba(255, 215, 0, 0.3);
@@ -367,12 +364,12 @@
 
         .modal-close-btn {
             position: absolute;
-            top: 12px;
-            right: 16px;
+            top: 10px;
+            right: 14px;
             background: none;
             border: none;
             color: rgba(255, 255, 255, 0.3);
-            font-size: clamp(24px, 3.5vh, 36px);
+            font-size: clamp(22px, 3vh, 34px);
             cursor: pointer;
             transition: all 0.3s ease;
             z-index: 10;
@@ -390,8 +387,8 @@
         }
 
         .modal .icon {
-            font-size: clamp(48px, 8vh, 96px);
-            margin-bottom: 6px;
+            font-size: clamp(48px, 7vh, 80px);
+            margin-bottom: 4px;
             position: relative;
             z-index: 1;
             animation: iconBounce 1s ease infinite;
@@ -403,10 +400,10 @@
         }
 
         .modal .title {
-            font-size: clamp(22px, 4vh, 40px);
+            font-size: clamp(20px, 3.5vh, 36px);
             font-weight: 700;
             color: #fff;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
             position: relative;
             z-index: 1;
         }
@@ -418,10 +415,10 @@
         }
 
         .modal .desc {
-            font-size: clamp(14px, 2vh, 20px);
+            font-size: clamp(13px, 1.8vh, 18px);
             color: rgba(255, 255, 255, 0.9);
-            line-height: 1.6;
-            margin-bottom: clamp(16px, 2.5vh, 30px);
+            line-height: 1.5;
+            margin-bottom: clamp(14px, 2vh, 24px);
             position: relative;
             z-index: 1;
         }
@@ -430,20 +427,15 @@
             background: linear-gradient(135deg, #ffd93d, #f59e0b);
             border: none;
             color: #1a1a3e;
-            font-size: clamp(16px, 2.2vh, 22px);
+            font-size: clamp(15px, 2vh, 20px);
             font-weight: 700;
-            padding: clamp(10px, 1.5vh, 18px) clamp(30px, 4vw, 60px);
+            padding: clamp(10px, 1.5vh, 16px) clamp(24px, 3vw, 50px);
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.3s ease;
             box-shadow: 0 8px 30px rgba(245, 158, 11, 0.4);
             position: relative;
             z-index: 1;
-        }
-
-        .modal .btn-close:hover {
-            transform: scale(1.05);
-            box-shadow: 0 12px 40px rgba(245, 158, 11, 0.6);
         }
 
         .modal .btn-close:active {
@@ -478,7 +470,7 @@
         }
 
         .modal.queen-mode .title {
-            font-size: clamp(28px, 5vh, 48px);
+            font-size: clamp(24px, 4.5vh, 44px);
         }
 
         .modal.queen-mode .title .highlight {
@@ -495,7 +487,7 @@
         }
 
         .modal.queen-mode .desc {
-            font-size: clamp(16px, 2.2vh, 22px);
+            font-size: clamp(14px, 2vh, 20px);
             color: #ffd93d;
             text-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
         }
@@ -542,10 +534,6 @@
             color: #fff;
         }
 
-        .modal.success-mode .btn-close:hover {
-            box-shadow: 0 12px 40px rgba(52, 211, 153, 0.4);
-        }
-
         /* Конфетти */
         .confetti-container {
             position: fixed;
@@ -560,8 +548,8 @@
 
         .confetti {
             position: absolute;
-            width: clamp(4px, 0.8vh, 10px);
-            height: clamp(4px, 0.8vh, 10px);
+            width: clamp(4px, 0.6vh, 8px);
+            height: clamp(4px, 0.6vh, 8px);
             animation: confettiFall linear forwards;
         }
 
@@ -579,30 +567,29 @@
         /* История */
         .history {
             position: absolute;
-            bottom: 20px;
-            right: 20px;
+            bottom: 12px;
+            right: 12px;
             z-index: 5;
             display: flex;
-            gap: 6px;
+            gap: 4px;
             align-items: center;
             background: rgba(0,0,0,0.3);
-            padding: 6px 12px;
-            border-radius: 20px;
+            padding: 4px 10px;
+            border-radius: 16px;
             backdrop-filter: blur(8px);
             border: 1px solid rgba(255,255,255,0.05);
-            font-size: clamp(10px, 1.2vh, 14px);
+            font-size: clamp(9px, 1vh, 12px);
             color: rgba(255,255,255,0.3);
             cursor: pointer;
             transition: all 0.3s ease;
         }
 
-        .history:hover {
-            background: rgba(0,0,0,0.5);
-            color: rgba(255,255,255,0.6);
+        .history:active {
+            transform: scale(0.95);
         }
 
         .history .h-icon {
-            font-size: clamp(12px, 1.5vh, 18px);
+            font-size: clamp(10px, 1.2vh, 14px);
         }
 
         .history .h-count {
@@ -610,152 +597,132 @@
             font-weight: 700;
         }
 
-        /* Адаптив */
-        @media (max-height: 600px) {
+        /* Адаптив для телефонов */
+        @media (max-width: 480px) {
+            body {
+                padding: 4px;
+            }
             .container {
-                padding: 8px 12px;
+                padding: 8px 10px;
                 border-radius: 16px;
-                max-height: none;
-                height: 98vh;
             }
             .header h1 {
-                font-size: clamp(16px, 3vh, 24px);
+                font-size: 18px;
             }
             .header p {
-                font-size: 11px;
+                font-size: 10px;
+            }
+            .header .counter {
+                font-size: 9px;
             }
             .wheel-wrapper {
-                width: min(70%, 30vh);
+                width: min(80vw, 50vh);
+                margin: 2px auto;
             }
             .btn-spin {
-                font-size: 14px;
-                padding: 6px 14px;
+                font-size: 16px;
+                padding: 12px 16px;
+                max-width: 280px;
             }
             .modal {
-                padding: 16px 20px;
+                padding: 16px 18px;
             }
             .modal .icon {
                 font-size: 40px;
             }
             .modal .title {
-                font-size: 20px;
+                font-size: 18px;
             }
             .modal .desc {
-                font-size: 13px;
-            }
-            .modal-close-btn {
-                top: 8px;
-                right: 10px;
-                font-size: 20px;
-            }
-            .history {
-                bottom: 10px;
-                right: 10px;
-                padding: 4px 10px;
-                font-size: 10px;
+                font-size: 12px;
             }
             .modal.queen-mode .title {
-                font-size: clamp(22px, 3.5vh, 30px);
+                font-size: 22px;
             }
             .modal.queen-mode .desc {
-                font-size: clamp(14px, 1.8vh, 18px);
+                font-size: 13px;
+            }
+            .pointer-label {
+                font-size: 6px;
+                top: 20px;
+                padding: 1px 6px;
+            }
+            .pointer-dot {
+                width: 12px;
+                height: 12px;
+                margin-top: 8px;
+            }
+            .pointer-line::before {
+                border-left-width: 6px;
+                border-right-width: 6px;
+                border-bottom-width: 10px;
             }
         }
 
-        @media (max-height: 450px) {
+        @media (max-width: 380px) {
+            .header h1 {
+                font-size: 15px;
+            }
+            .wheel-wrapper {
+                width: min(72vw, 40vh);
+            }
+            .btn-spin {
+                font-size: 14px;
+                padding: 10px 14px;
+            }
+            .modal .icon {
+                font-size: 32px;
+            }
+            .modal .title {
+                font-size: 16px;
+            }
+            .modal .desc {
+                font-size: 11px;
+            }
+            .modal.queen-mode .title {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-height: 600px) {
             .header h1 {
                 font-size: 16px;
             }
-            .wheel-wrapper {
-                width: min(60%, 22vh);
-            }
-            .btn-spin {
-                font-size: 12px;
-                padding: 4px 10px;
-            }
-            .modal-close-btn {
-                top: 6px;
-                right: 8px;
-                font-size: 18px;
-            }
-        }
-
-        @media (min-width: 1200px) and (min-height: 800px) {
-            .container {
-                max-width: 600px;
-                max-height: 700px;
-                padding: 30px 40px;
-            }
-            .header h1 {
-                font-size: 44px;
-            }
             .header p {
-                font-size: 18px;
+                font-size: 9px;
+            }
+            .header .counter {
+                font-size: 8px;
             }
             .wheel-wrapper {
-                max-width: 380px;
+                width: min(60vw, 35vh);
             }
             .btn-spin {
-                font-size: 26px;
-                padding: 16px 40px;
-                max-width: 320px;
+                font-size: 14px;
+                padding: 8px 14px;
             }
-            .modal {
+            .modal .icon {
+                font-size: 32px;
+            }
+            .modal .title {
+                font-size: 16px;
+            }
+            .modal .desc {
+                font-size: 11px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .container {
                 max-width: 520px;
-                padding: 40px 50px;
-            }
-            .modal .icon {
-                font-size: 80px;
-            }
-            .modal .title {
-                font-size: 36px;
-            }
-            .modal .desc {
-                font-size: 18px;
-            }
-        }
-
-        @media (min-width: 1600px) and (min-height: 900px) {
-            .container {
-                max-width: 700px;
-                max-height: 800px;
-                padding: 40px 50px;
-                border-radius: 50px;
-            }
-            .header h1 {
-                font-size: 52px;
+                max-height: 700px;
+                padding: 20px 30px;
             }
             .wheel-wrapper {
-                max-width: 450px;
+                width: min(55vh, 420px);
             }
             .btn-spin {
-                font-size: 30px;
-                padding: 18px 50px;
-                max-width: 380px;
-            }
-            .modal {
-                max-width: 600px;
-                padding: 50px 60px;
-            }
-            .modal .icon {
-                font-size: 100px;
-            }
-            .modal .title {
-                font-size: 42px;
-            }
-            .modal .desc {
-                font-size: 20px;
-            }
-        }
-
-        @media (orientation: portrait) and (max-width: 500px) {
-            .container {
-                padding: 12px 14px;
-                border-radius: 20px;
-                height: 96vh;
-            }
-            .wheel-wrapper {
-                width: min(80%, 45vw);
+                max-width: 320px;
             }
         }
     </style>
@@ -821,12 +788,12 @@
     <div class="modal-overlay" id="historyOverlay">
         <div class="modal" style="max-width:400px;">
             <button class="modal-close-btn" id="historyCloseBtn">✕</button>
-            <div class="icon" style="font-size:clamp(32px,4vh,48px);">📜</div>
-            <div class="title" style="font-size:clamp(18px,3vh,28px);">История подарков</div>
-            <div id="historyList" style="text-align:left;margin:10px 0;max-height:300px;overflow-y:auto;padding:0 10px;color:rgba(255,255,255,0.7);font-size:clamp(13px,1.6vh,16px);line-height:2;">
-                <div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px 0;">Пока нет подарков 🎁</div>
+            <div class="icon" style="font-size:clamp(28px,4vh,42px);">📜</div>
+            <div class="title" style="font-size:clamp(16px,2.5vh,24px);">История подарков</div>
+            <div id="historyList" style="text-align:left;margin:8px 0;max-height:250px;overflow-y:auto;padding:0 8px;color:rgba(255,255,255,0.7);font-size:clamp(12px,1.4vh,15px);line-height:1.8;">
+                <div style="text-align:center;color:rgba(255,255,255,0.3);padding:16px 0;">Пока нет подарков 🎁</div>
             </div>
-            <button class="btn-close" id="historyCloseBtn2" style="font-size:clamp(14px,1.8vh,18px);padding:8px 20px;">Закрыть</button>
+            <button class="btn-close" id="historyCloseBtn2" style="font-size:clamp(13px,1.5vh,16px);padding:6px 16px;">Закрыть</button>
         </div>
     </div>
 
@@ -917,12 +884,12 @@
         // --- Создание звёзд ---
         function createStars() {
             const container = document.getElementById('starsBg');
-            for (let i = 0; i < 80; i++) {
+            for (let i = 0; i < 60; i++) {
                 const star = document.createElement('div');
                 star.className = 'star';
                 star.style.left = Math.random() * 100 + '%';
                 star.style.top = Math.random() * 100 + '%';
-                star.style.width = (1 + Math.random() * 3) + 'px';
+                star.style.width = (1 + Math.random() * 2.5) + 'px';
                 star.style.height = star.style.width;
                 star.style.animationDuration = (2 + Math.random() * 4) + 's';
                 star.style.animationDelay = Math.random() * 4 + 's';
@@ -935,8 +902,8 @@
         function setupCanvas() {
             const container = canvas.parentElement;
             const rect = container.getBoundingClientRect();
-            const size = Math.floor(rect.width || 400);
-            canvasSize = Math.min(size, 600);
+            const size = Math.floor(Math.min(rect.width, rect.height, 600));
+            canvasSize = Math.max(size, 200);
             canvas.width = canvasSize;
             canvas.height = canvasSize;
             drawWheel(currentRotation);
@@ -946,14 +913,14 @@
         function drawWheel(rotation) {
             const centerX = canvas.width / 2;
             const centerY = canvas.height / 2;
-            const radius = Math.min(canvas.width, canvas.height) / 2 - 8;
-            const fontSize = Math.max(10, radius / 12);
-            const iconSize = Math.max(16, radius / 6);
+            const radius = Math.min(canvas.width, canvas.height) / 2 - 6;
+            const fontSize = Math.max(9, radius / 12);
+            const iconSize = Math.max(14, radius / 6.5);
 
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             ctx.shadowColor = 'rgba(0,0,0,0.2)';
-            ctx.shadowBlur = 30;
+            ctx.shadowBlur = 20;
 
             for (let i = 0; i < segments; i++) {
                 const startAngle = rotation + i * segmentAngle;
@@ -966,8 +933,8 @@
                 ctx.fillStyle = colors[i % colors.length];
                 ctx.fill();
                 ctx.shadowBlur = 0;
-                ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-                ctx.lineWidth = 2;
+                ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+                ctx.lineWidth = 1.5;
                 ctx.stroke();
 
                 ctx.save();
@@ -978,7 +945,7 @@
                 ctx.fillStyle = '#fff';
                 ctx.font = `bold ${fontSize}px Arial`;
                 ctx.shadowColor = 'rgba(0,0,0,0.3)';
-                ctx.shadowBlur = 5;
+                ctx.shadowBlur = 4;
 
                 const text = prizes[i].label;
                 const textRadius = radius * 0.62;
@@ -992,7 +959,7 @@
                 ctx.textBaseline = 'middle';
                 ctx.font = `${iconSize}px Arial`;
                 ctx.shadowColor = 'rgba(0,0,0,0.2)';
-                ctx.shadowBlur = 5;
+                ctx.shadowBlur = 4;
                 const iconRadius = radius * 0.38;
                 ctx.fillText(prizes[i].icon, iconRadius, 0);
                 ctx.restore();
@@ -1012,13 +979,13 @@
             ctx.fillStyle = gradient;
             ctx.fill();
             ctx.shadowColor = 'rgba(255, 215, 0, 0.5)';
-            ctx.shadowBlur = 30;
+            ctx.shadowBlur = 25;
             ctx.strokeStyle = '#fff';
             ctx.lineWidth = 2;
             ctx.stroke();
             ctx.shadowBlur = 0;
 
-            const centerFontSize = Math.max(12, radius / 8);
+            const centerFontSize = Math.max(10, radius / 9);
             ctx.fillStyle = '#fff';
             ctx.font = `bold ${centerFontSize}px Arial`;
             ctx.textAlign = 'center';
@@ -1054,7 +1021,7 @@
             const startRotation = currentRotation;
             const endRotation = startRotation + totalRotation;
 
-            const duration = 5000 + Math.random() * 2000;
+            const duration = 4000 + Math.random() * 2000;
             const startTime = performance.now();
 
             function animateSpin(time) {
@@ -1095,15 +1062,11 @@
             const prize = prizes[index];
             const modal = document.getElementById('modal');
             
-            // Убираем все специальные классы
             modal.classList.remove('queen-mode', 'success-mode');
             
-            // Специальный режим для королевы (индекс 9)
             if (index === 9) {
                 modal.classList.add('queen-mode');
-            }
-            // Специальный режим для успеха (индекс 5)
-            else if (index === 5) {
+            } else if (index === 5) {
                 modal.classList.add('success-mode');
             }
             
@@ -1113,8 +1076,7 @@
             
             document.getElementById('modalOverlay').classList.add('show');
             
-            // Разное количество конфетти для разных подарков
-            const confettiCount = index === 5 || index === 9 ? 120 : 80;
+            const confettiCount = index === 5 || index === 9 ? 100 : 70;
             createConfetti(index, confettiCount);
             createHeartBurst();
         }
@@ -1130,21 +1092,21 @@
             closeModal();
             setTimeout(() => {
                 spinWheel();
-            }, 300);
+            }, 250);
         }
 
         // --- Показать историю ---
         function showHistory() {
             const list = document.getElementById('historyList');
             if (history.length === 0) {
-                list.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px 0;">Пока нет подарков 🎁</div>';
+                list.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.3);padding:16px 0;">Пока нет подарков 🎁</div>';
             } else {
                 list.innerHTML = history.map((item, i) => 
-                    `<div style="display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
-                        <span style="font-size:20px;">${item.icon}</span>
-                        <span style="flex:1;">${item.title}</span>
-                        <span style="font-size:11px;color:rgba(255,255,255,0.3);">${item.time}</span>
-                        <span style="color:rgba(255,255,255,0.15);font-size:11px;">#${i+1}</span>
+                    `<div style="display:flex;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                        <span style="font-size:18px;">${item.icon}</span>
+                        <span style="flex:1;font-size:13px;">${item.title}</span>
+                        <span style="font-size:10px;color:rgba(255,255,255,0.3);">${item.time}</span>
+                        <span style="color:rgba(255,255,255,0.12);font-size:10px;">#${i+1}</span>
                     </div>`
                 ).join('');
             }
@@ -1157,7 +1119,7 @@
         }
 
         // --- Конфетти ---
-        function createConfetti(index, count = 80) {
+        function createConfetti(index, count = 70) {
             const container = document.getElementById('confettiContainer');
             const colors = ['#ff6b6b', '#ffd93d', '#4ecdc4', '#45b7d1', '#f093fb', '#f5576c', '#ffd93d', '#6bcbff'];
             const isQueen = index === 9;
@@ -1172,23 +1134,23 @@
                 
                 if (isQueen) {
                     confetti.style.backgroundColor = goldColors[Math.floor(Math.random() * goldColors.length)];
-                    confetti.style.boxShadow = '0 0 10px rgba(255, 215, 0, 0.5)';
+                    confetti.style.boxShadow = '0 0 8px rgba(255, 215, 0, 0.4)';
                 } else if (isSuccess) {
                     confetti.style.backgroundColor = successColors[Math.floor(Math.random() * successColors.length)];
-                    confetti.style.boxShadow = '0 0 10px rgba(52, 211, 153, 0.3)';
+                    confetti.style.boxShadow = '0 0 8px rgba(52, 211, 153, 0.3)';
                 } else {
                     confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
                 }
                 
-                confetti.style.width = (4 + Math.random() * 6) + 'px';
-                confetti.style.height = (4 + Math.random() * 6) + 'px';
+                confetti.style.width = (3 + Math.random() * 5) + 'px';
+                confetti.style.height = (3 + Math.random() * 5) + 'px';
                 confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-                confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
-                confetti.style.animationDelay = Math.random() * 1.5 + 's';
+                confetti.style.animationDuration = (2 + Math.random() * 2.5) + 's';
+                confetti.style.animationDelay = Math.random() * 1.2 + 's';
                 
                 container.appendChild(confetti);
                 
-                setTimeout(() => confetti.remove(), 4500);
+                setTimeout(() => confetti.remove(), 4000);
             }
         }
 
@@ -1196,21 +1158,21 @@
         function createHeartBurst() {
             const container = document.getElementById('heartsBg');
             const emojis = ['❤️', '💖', '💕', '💗', '💓', '🩷', '♥️', '💝', '✨', '🌟'];
-            const count = Math.min(25, Math.floor(window.innerWidth / 30));
+            const count = Math.min(20, Math.floor(window.innerWidth / 35));
             
             for (let i = 0; i < count; i++) {
                 const heart = document.createElement('div');
                 heart.className = 'heart-float';
                 heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
                 heart.style.left = (10 + Math.random() * 80) + '%';
-                heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+                heart.style.fontSize = (14 + Math.random() * 20) + 'px';
                 heart.style.animationDuration = (4 + Math.random() * 4) + 's';
-                heart.style.animationDelay = Math.random() * 3 + 's';
+                heart.style.animationDelay = Math.random() * 2.5 + 's';
                 heart.style.opacity = '0.3';
                 
                 container.appendChild(heart);
                 
-                setTimeout(() => heart.remove(), 7000);
+                setTimeout(() => heart.remove(), 6000);
             }
         }
 
@@ -1218,14 +1180,14 @@
         function createBackgroundHearts() {
             const container = document.getElementById('heartsBg');
             const emojis = ['❤️', '💖', '💕', '💗', '💓'];
-            const count = Math.min(12, Math.floor(window.innerWidth / 80));
+            const count = Math.min(10, Math.floor(window.innerWidth / 80));
             
             for (let i = 0; i < count; i++) {
                 const heart = document.createElement('div');
                 heart.className = 'heart-float';
                 heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
                 heart.style.left = Math.random() * 100 + '%';
-                heart.style.fontSize = (16 + Math.random() * 20) + 'px';
+                heart.style.fontSize = (14 + Math.random() * 18) + 'px';
                 heart.style.animationDuration = (10 + Math.random() * 10) + 's';
                 heart.style.animationDelay = (Math.random() * 15) + 's';
                 heart.style.opacity = '0.08';
@@ -1294,9 +1256,8 @@
         }, 100);
 
         console.log('🎉 Поздравляем Люду с Днём Рождения!');
-        console.log('💎 "Успех" — специальное поздравление об успехе!');
-        console.log('👑 "Королева" — королевский режим!');
         console.log('💖 Пусть всё сбудется!');
+        console.log('📱 Мобильная версия оптимизирована!');
     </script>
 </body>
 </html>
