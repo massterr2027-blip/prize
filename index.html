@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎉 Поздравление для Люды!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1.5vh 2vw;
+        }
+
+        /* Фоновые звёзды */
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Фоновые сердечки */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: clamp(16px, 2.5vh, 36px);
+            animation: floatUp linear infinite;
+            opacity: 0.08;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0; }
+            10% { opacity: 0.08; }
+            90% { opacity: 0.08; }
+            100% { transform: translateY(-10vh) rotate(720deg) scale(1.2); opacity: 0; }
+        }
+
+        /* Контейнер */
+        .container {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border-radius: min(4vh, 40px);
+            padding: clamp(12px, 2.5vh, 30px) clamp(16px, 3vw, 40px);
+            width: 100%;
+            height: 96vh;
+            max-height: 800px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Заголовок */
+        .header {
+            flex-shrink: 0;
+            width: 100%;
+        }
+
+        .header h1 {
+            font-size: clamp(20px, 4vh, 48px);
+            color: #fff;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .header h1 .highlight {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            animation: shimmer 2s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: clamp(11px, 1.8vh, 18px);
+            margin-top: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .header .counter {
+            color: rgba(255, 255, 255, 0.25);
+            font-size: clamp(10px, 1.4vh, 14px);
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .header .counter span {
+            color: #ffd93d;
+            font-weight: 700;
+        }
+
+        /* Колесо */
+        .wheel-wrapper {
+            position: relative;
+            width: min(100%, 55vh);
+            max-width: 500px;
+            aspect-ratio: 1 / 1;
+            flex-shrink: 0;
+            margin: 0 auto;
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        canvas#wheelCanvas {
+            width: 100% !important;
+            height: 100% !important;
+            border-radius: 50%;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3), inset 0 0 60px rgba(255, 215, 0, 0.05);
+            transition: transform 0.3s ease;
+            display: block;
+        }
+
+        canvas#wheelCanvas:hover {
+            transform: scale(1.02);
+        }
+
+        /* Стрелка на 12 часов */
+        .pointer {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            pointer-events: none;
+            width: 0;
+            height: 0;
+        }
+
+        .pointer-line {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: clamp(4px, 0.6vh, 7px);
+            height: clamp(8%, 10%, 12%);
+            background: linear-gradient(to bottom, #ff4757, #ff6b6b);
+            border-radius: 0 0 3px 3px;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.6), 0 0 40px rgba(255, 107, 107, 0.3);
+        }
+
+        .pointer-line::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: clamp(10px, 1.5vh, 18px) solid transparent;
+            border-right: clamp(10px, 1.5vh, 18px) solid transparent;
+            border-bottom: clamp(16px, 2.5vh, 30px) solid #ff4757;
+            filter: drop-shadow(0 -5px 15px rgba(255, 71, 87, 0.5));
+        }
+
+        .pointer-dot {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: clamp(16px, 2.5vh, 32px);
+            height: clamp(16px, 2.5vh, 32px);
+            background: radial-gradient(circle, #ffd93d, #f59e0b);
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6), 0 0 60px rgba(255, 215, 0, 0.3);
+            z-index: 11;
+            margin-top: clamp(12px, 2vh, 24px);
+        }
+
+        .pointer-label {
+            position: absolute;
+            top: clamp(30px, 4.5vh, 55px);
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ff6b6b;
+            font-size: clamp(8px, 1.2vh, 14px);
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.3);
+            letter-spacing: 1px;
+            white-space: nowrap;
+            background: rgba(0,0,0,0.3);
+            padding: 2px 10px;
+            border-radius: 10px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Кнопка */
+        .btn-spin {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            border: none;
+            color: #fff;
+            font-size: clamp(16px, 2.5vh, 28px);
+            font-weight: 700;
+            padding: clamp(10px, 1.5vh, 18px) clamp(20px, 3vw, 50px);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(245, 87, 108, 0.4);
+            letter-spacing: 1px;
+            flex-shrink: 0;
+            width: 100%;
+            max-width: 350px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-spin::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: btnShine 3s ease-in-out infinite;
+        }
+
+        @keyframes btnShine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .btn-spin:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(245, 87, 108, 0.6);
+        }
+
+        .btn-spin:active {
+            transform: scale(0.95);
+        }
+
+        .btn-spin:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-spin .emoji {
+            margin-right: 8px;
+        }
+
+        /* ===== ВСПЛЫВАЮЩЕЕ ОКНО ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background: linear-gradient(135deg, #1a1a3e, #2d1b69);
+            border-radius: min(4vh, 40px);
+            padding: clamp(20px, 3.5vh, 45px) clamp(24px, 4vw, 50px);
+            max-width: min(90vw, 500px);
+            width: 100%;
+            text-align: center;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            animation: modalPop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        @keyframes modalPop {
+            0% {
+                transform: scale(0.5) rotate(-5deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: clamp(24px, 3.5vh, 36px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            line-height: 1;
+            padding: 4px 8px;
+        }
+
+        .modal-close-btn:hover {
+            color: #ff6b6b;
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        .modal-close-btn:active {
+            transform: rotate(90deg) scale(0.9);
+        }
+
+        .modal .icon {
+            font-size: clamp(48px, 8vh, 96px);
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+            animation: iconBounce 1s ease infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .modal .title {
+            font-size: clamp(22px, 4vh, 40px);
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .modal .title .highlight {
+            background: linear-gradient(135deg, #ffd93d, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal .desc {
+            font-size: clamp(14px, 2vh, 20px);
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            margin-bottom: clamp(16px, 2.5vh, 30px);
+            position: relative;
+            z-index: 1;
+        }
+
+        .modal .btn-close {
+            background: linear-gradient(135deg, #ffd93d, #f59e0b);
+            border: none;
+            color: #1a1a3e;
+            font-size: clamp(16px, 2.2vh, 22px);
+            font-weight: 700;
+            padding: clamp(10px, 1.5vh, 18px) clamp(30px, 4vw, 60px);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(245, 158, 11, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .modal .btn-close:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(245, 158, 11, 0.6);
+        }
+
+        .modal .btn-close:active {
+            transform: scale(0.95);
+        }
+
+        /* Специальный стиль для королевы */
+        .modal.queen-mode {
+            border-color: rgba(255, 215, 0, 0.8);
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.3), 0 30px 80px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #1a0a3e, #2d1b69);
+        }
+
+        .modal.queen-mode::before {
+            background: radial-gradient(circle at center, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+            animation: queenShimmer 2s ease-in-out infinite;
+        }
+
+        @keyframes queenShimmer {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+        }
+
+        .modal.queen-mode .icon {
+            animation: queenBounce 0.8s ease infinite;
+        }
+
+        @keyframes queenBounce {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.2) rotate(-5deg); }
+            75% { transform: scale(1.2) rotate(5deg); }
+        }
+
+        .modal.queen-mode .title {
+            font-size: clamp(28px, 5vh, 48px);
+        }
+
+        .modal.queen-mode .title .highlight {
+            background: linear-gradient(135deg, #ffd93d, #ff6b6b, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: queenTitleShine 1.5s ease-in-out infinite;
+        }
+
+        @keyframes queenTitleShine {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .modal.queen-mode .desc {
+            font-size: clamp(16px, 2.2vh, 22px);
+            color: #ffd93d;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .modal.queen-mode .btn-close {
+            background: linear-gradient(135deg, #ffd93d, #f59e0b, #ffd93d);
+            background-size: 200% 200%;
+            animation: queenBtnShine 2s ease-in-out infinite;
+        }
+
+        @keyframes queenBtnShine {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Специальный стиль для успеха */
+        .modal.success-mode {
+            border-color: rgba(52, 211, 153, 0.8);
+            box-shadow: 0 0 60px rgba(52, 211, 153, 0.2), 0 30px 80px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #0a2a1a, #1a3a2a);
+        }
+
+        .modal.success-mode .icon {
+            animation: successBounce 0.8s ease infinite;
+        }
+
+        @keyframes successBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15) rotate(-3deg); }
+        }
+
+        .modal.success-mode .title .highlight {
+            background: linear-gradient(135deg, #34d399, #059669);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal.success-mode .desc {
+            color: #6ee7b7;
+        }
+
+        .modal.success-mode .btn-close {
+            background: linear-gradient(135deg, #34d399, #059669);
+            color: #fff;
+        }
+
+        .modal.success-mode .btn-close:hover {
+            box-shadow: 0 12px 40px rgba(52, 211, 153, 0.4);
+        }
+
+        /* Конфетти */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: clamp(4px, 0.8vh, 10px);
+            height: clamp(4px, 0.8vh, 10px);
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* История */
+        .history {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 5;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            background: rgba(0,0,0,0.3);
+            padding: 6px 12px;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.05);
+            font-size: clamp(10px, 1.2vh, 14px);
+            color: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .history:hover {
+            background: rgba(0,0,0,0.5);
+            color: rgba(255,255,255,0.6);
+        }
+
+        .history .h-icon {
+            font-size: clamp(12px, 1.5vh, 18px);
+        }
+
+        .history .h-count {
+            color: #ffd93d;
+            font-weight: 700;
+        }
+
+        /* Адаптив */
+        @media (max-height: 600px) {
+            .container {
+                padding: 8px 12px;
+                border-radius: 16px;
+                max-height: none;
+                height: 98vh;
+            }
+            .header h1 {
+                font-size: clamp(16px, 3vh, 24px);
+            }
+            .header p {
+                font-size: 11px;
+            }
+            .wheel-wrapper {
+                width: min(70%, 30vh);
+            }
+            .btn-spin {
+                font-size: 14px;
+                padding: 6px 14px;
+            }
+            .modal {
+                padding: 16px 20px;
+            }
+            .modal .icon {
+                font-size: 40px;
+            }
+            .modal .title {
+                font-size: 20px;
+            }
+            .modal .desc {
+                font-size: 13px;
+            }
+            .modal-close-btn {
+                top: 8px;
+                right: 10px;
+                font-size: 20px;
+            }
+            .history {
+                bottom: 10px;
+                right: 10px;
+                padding: 4px 10px;
+                font-size: 10px;
+            }
+            .modal.queen-mode .title {
+                font-size: clamp(22px, 3.5vh, 30px);
+            }
+            .modal.queen-mode .desc {
+                font-size: clamp(14px, 1.8vh, 18px);
+            }
+        }
+
+        @media (max-height: 450px) {
+            .header h1 {
+                font-size: 16px;
+            }
+            .wheel-wrapper {
+                width: min(60%, 22vh);
+            }
+            .btn-spin {
+                font-size: 12px;
+                padding: 4px 10px;
+            }
+            .modal-close-btn {
+                top: 6px;
+                right: 8px;
+                font-size: 18px;
+            }
+        }
+
+        @media (min-width: 1200px) and (min-height: 800px) {
+            .container {
+                max-width: 600px;
+                max-height: 700px;
+                padding: 30px 40px;
+            }
+            .header h1 {
+                font-size: 44px;
+            }
+            .header p {
+                font-size: 18px;
+            }
+            .wheel-wrapper {
+                max-width: 380px;
+            }
+            .btn-spin {
+                font-size: 26px;
+                padding: 16px 40px;
+                max-width: 320px;
+            }
+            .modal {
+                max-width: 520px;
+                padding: 40px 50px;
+            }
+            .modal .icon {
+                font-size: 80px;
+            }
+            .modal .title {
+                font-size: 36px;
+            }
+            .modal .desc {
+                font-size: 18px;
+            }
+        }
+
+        @media (min-width: 1600px) and (min-height: 900px) {
+            .container {
+                max-width: 700px;
+                max-height: 800px;
+                padding: 40px 50px;
+                border-radius: 50px;
+            }
+            .header h1 {
+                font-size: 52px;
+            }
+            .wheel-wrapper {
+                max-width: 450px;
+            }
+            .btn-spin {
+                font-size: 30px;
+                padding: 18px 50px;
+                max-width: 380px;
+            }
+            .modal {
+                max-width: 600px;
+                padding: 50px 60px;
+            }
+            .modal .icon {
+                font-size: 100px;
+            }
+            .modal .title {
+                font-size: 42px;
+            }
+            .modal .desc {
+                font-size: 20px;
+            }
+        }
+
+        @media (orientation: portrait) and (max-width: 500px) {
+            .container {
+                padding: 12px 14px;
+                border-radius: 20px;
+                height: 96vh;
+            }
+            .wheel-wrapper {
+                width: min(80%, 45vw);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Фоновые звёзды -->
+    <div class="stars-bg" id="starsBg"></div>
+
+    <!-- Фоновые сердечки -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- Конфетти -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <!-- Основной контейнер -->
+    <div class="container">
+        <div class="header">
+            <h1>
+                🎂 С Днём Рождения,<br>
+                <span class="highlight">Люда!</span>
+            </h1>
+            <p>✨ Нажми на кнопку или колесо ✨</p>
+            <div class="counter">🎯 Вращений: <span id="spinCounter">0</span></div>
+        </div>
+
+        <!-- Колесо -->
+        <div class="wheel-wrapper">
+            <div class="wheel-container">
+                <canvas id="wheelCanvas"></canvas>
+                <div class="pointer">
+                    <div class="pointer-line"></div>
+                    <div class="pointer-dot"></div>
+                    <div class="pointer-label">▼ 12</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопка -->
+        <button class="btn-spin" id="spinBtn">
+            <span class="emoji">🎰</span> Крутить!
+        </button>
+
+        <!-- История -->
+        <div class="history" id="historyBtn" title="Посмотреть историю подарков">
+            <span class="h-icon">📜</span>
+            <span>История: <span class="h-count" id="historyCount">0</span></span>
+        </div>
+    </div>
+
+    <!-- ===== ВСПЛЫВАЮЩЕЕ ОКНО ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <button class="modal-close-btn" id="modalCloseBtn">✕</button>
+            <div class="icon" id="modalIcon">🎁</div>
+            <div class="title" id="modalTitle">Поздравление!</div>
+            <div class="desc" id="modalDesc">Ты — лучшая! 💖</div>
+            <button class="btn-close" id="modalSpinBtn">🔄 Раскрутить снова!</button>
+        </div>
+    </div>
+
+    <!-- ===== ИСТОРИЯ (скрытая) ===== -->
+    <div class="modal-overlay" id="historyOverlay">
+        <div class="modal" style="max-width:400px;">
+            <button class="modal-close-btn" id="historyCloseBtn">✕</button>
+            <div class="icon" style="font-size:clamp(32px,4vh,48px);">📜</div>
+            <div class="title" style="font-size:clamp(18px,3vh,28px);">История подарков</div>
+            <div id="historyList" style="text-align:left;margin:10px 0;max-height:300px;overflow-y:auto;padding:0 10px;color:rgba(255,255,255,0.7);font-size:clamp(13px,1.6vh,16px);line-height:2;">
+                <div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px 0;">Пока нет подарков 🎁</div>
+            </div>
+            <button class="btn-close" id="historyCloseBtn2" style="font-size:clamp(14px,1.8vh,18px);padding:8px 20px;">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        // --- Подарки с персонализированными поздравлениями ---
+        const prizes = [
+            { 
+                label: '💖 Любовь',
+                icon: '💖',
+                title: 'Море любви! ❤️',
+                desc: 'Люда, ты — самая любимая и дорогая! ❤️ Твоя улыбка освещает этот мир! Пусть каждый день будет наполнен нежностью и заботой!'
+            },
+            { 
+                label: '💰 Деньги',
+                icon: '💰',
+                title: '💰 Финансовый поток!',
+                desc: 'Люда, к тебе придут большие деньги! 💰 Пусть кошелёк всегда будет полон, а финансовые возможности безграничны! Ты заслуживаешь роскошной жизни!'
+            },
+            { 
+                label: '🚗 Автомобиль',
+                icon: '🚗',
+                title: '🚗 Новая машина!',
+                desc: 'Люда, ты получаешь шикарный автомобиль! 🚗 Выезжай на дорогу с ветерком! Пусть твоя жизнь будет быстрой, яркой и незабываемой!'
+            },
+            { 
+                label: '🏝️ Мальдивы',
+                icon: '🏝️',
+                title: '🏝️ Отпуск на Мальдивах!',
+                desc: 'Люда, билеты на Мальдивы уже ждут тебя! 🌊 Песок, солнце и океан — всё твоё! Пусть этот отпуск станет самым незабываемым приключением в твоей жизни!'
+            },
+            { 
+                label: '🍫 Шоколад',
+                icon: '🍫',
+                title: '🍫 Гора шоколада!',
+                desc: 'Люда, ты получаешь бесконечный запас шоколада! 🍫 Сладкая жизнь начинается сегодня! Пусть каждый день будет таким же сладким, как этот подарок!'
+            },
+            { 
+                label: '💎 Успех',
+                icon: '💎',
+                title: '💎 Бриллиантовый успех!',
+                desc: '✨ Люда! Тебя ждёт головокружительный успех! 💎 Ты покоришь любые вершины! Пусть твои таланты сияют ярче бриллиантов, а достижения вдохновляют окружающих! Вперёд к новым победам! 🚀'
+            },
+            { 
+                label: '🌸 Счастье',
+                icon: '🌸',
+                title: '🌸 Бесконечное счастье!',
+                desc: 'Люда, пусть каждый день приносит тебе радость и улыбки! 🌸 Ты этого достойна! Пусть счастье входит в твою жизнь и никогда не уходит, а каждый миг будет наполнен любовью!'
+            },
+            { 
+                label: '⭐ Здоровье',
+                icon: '⭐',
+                title: '⭐ Крепкое здоровье!',
+                desc: 'Люда, желаем тебе богатырского здоровья! ⭐ Будь сильной, энергичной и жизнерадостной! Пусть болезни обходят тебя стороной, а энергии хватает на все твои мечты!'
+            },
+            { 
+                label: '🦄 Чудо',
+                icon: '🦄',
+                title: '🦄 Волшебное чудо!',
+                desc: 'Люда, сегодня случится настоящее чудо! 🦄 Жди сюрпризов от Вселенной! Пусть волшебство войдёт в твою жизнь и сделает её сказочно прекрасной, полной неожиданных радостей!'
+            },
+            { 
+                label: '👑 Королева',
+                icon: '👑',
+                title: '👑 Ты — Настоящая Королева!',
+                desc: '👑 Люда! Сегодня ты не просто именинница — ты настоящая Королева! 👑 Пусть твоя жизнь будет королевской: в роскоши, любви и уважении! Ты заслуживаешь только самого лучшего! Пусть весь мир преклоняется перед твоей красотой, мудростью и добротой! Ты — наша Королева! 👑'
+            },
+        ];
+
+        // --- Настройки колеса ---
+        const segments = prizes.length;
+        const segmentAngle = (2 * Math.PI) / segments;
+        const canvas = document.getElementById('wheelCanvas');
+        const ctx = canvas.getContext('2d');
+        let currentRotation = 0;
+        let isSpinning = false;
+        let canvasSize = 600;
+        let lastPrizeIndex = -1;
+        let spinCount = 0;
+        let history = [];
+
+        // --- Цвета ---
+        const colors = [
+            '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', 
+            '#FFEAA7', '#34D399', '#98D8C8', '#F7DC6F',
+            '#BB8FCE', '#F8C471', '#82E0AA', '#73C6B6'
+        ];
+
+        // --- Создание звёзд ---
+        function createStars() {
+            const container = document.getElementById('starsBg');
+            for (let i = 0; i < 80; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = (1 + Math.random() * 3) + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDuration = (2 + Math.random() * 4) + 's';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                star.style.opacity = 0.2 + Math.random() * 0.5;
+                container.appendChild(star);
+            }
+        }
+
+        // --- Установка размера канваса ---
+        function setupCanvas() {
+            const container = canvas.parentElement;
+            const rect = container.getBoundingClientRect();
+            const size = Math.floor(rect.width || 400);
+            canvasSize = Math.min(size, 600);
+            canvas.width = canvasSize;
+            canvas.height = canvasSize;
+            drawWheel(currentRotation);
+        }
+
+        // --- Рисование колеса ---
+        function drawWheel(rotation) {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = Math.min(canvas.width, canvas.height) / 2 - 8;
+            const fontSize = Math.max(10, radius / 12);
+            const iconSize = Math.max(16, radius / 6);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.shadowColor = 'rgba(0,0,0,0.2)';
+            ctx.shadowBlur = 30;
+
+            for (let i = 0; i < segments; i++) {
+                const startAngle = rotation + i * segmentAngle;
+                const endAngle = startAngle + segmentAngle;
+
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate(startAngle + segmentAngle / 2);
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#fff';
+                ctx.font = `bold ${fontSize}px Arial`;
+                ctx.shadowColor = 'rgba(0,0,0,0.3)';
+                ctx.shadowBlur = 5;
+
+                const text = prizes[i].label;
+                const textRadius = radius * 0.62;
+                ctx.fillText(text, textRadius, 0);
+                ctx.restore();
+
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate(startAngle + segmentAngle / 2);
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = `${iconSize}px Arial`;
+                ctx.shadowColor = 'rgba(0,0,0,0.2)';
+                ctx.shadowBlur = 5;
+                const iconRadius = radius * 0.38;
+                ctx.fillText(prizes[i].icon, iconRadius, 0);
+                ctx.restore();
+            }
+
+            ctx.shadowBlur = 0;
+
+            const centerRadius = radius * 0.12;
+            const gradient = ctx.createRadialGradient(
+                centerX, centerY, 0,
+                centerX, centerY, centerRadius
+            );
+            gradient.addColorStop(0, '#ffd93d');
+            gradient.addColorStop(1, '#f59e0b');
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, centerRadius, 0, Math.PI * 2);
+            ctx.fillStyle = gradient;
+            ctx.fill();
+            ctx.shadowColor = 'rgba(255, 215, 0, 0.5)';
+            ctx.shadowBlur = 30;
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            const centerFontSize = Math.max(12, radius / 8);
+            ctx.fillStyle = '#fff';
+            ctx.font = `bold ${centerFontSize}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🎁', centerX, centerY + 1);
+        }
+
+        // --- Определение победителя (сектор на 12 часах) ---
+        function getPrize(rotation) {
+            let normalized = rotation % (2 * Math.PI);
+            if (normalized < 0) normalized += 2 * Math.PI;
+            const angleAtTop = (2 * Math.PI - normalized + Math.PI / 2) % (2 * Math.PI);
+            let index = Math.floor(angleAtTop / segmentAngle) % segments;
+            if (index === lastPrizeIndex) {
+                index = (index + 1) % segments;
+            }
+            lastPrizeIndex = index;
+            return index;
+        }
+
+        // --- Анимация вращения ---
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+
+            const btn = document.getElementById('spinBtn');
+            btn.disabled = true;
+            btn.innerHTML = '🌀 Крутится...';
+
+            const extraSpins = 5 + Math.random() * 5;
+            const targetAngle = Math.random() * 2 * Math.PI;
+            const totalRotation = extraSpins * 2 * Math.PI + targetAngle;
+            const startRotation = currentRotation;
+            const endRotation = startRotation + totalRotation;
+
+            const duration = 5000 + Math.random() * 2000;
+            const startTime = performance.now();
+
+            function animateSpin(time) {
+                const elapsed = time - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const currentAngle = startRotation + totalRotation * eased;
+
+                currentRotation = currentAngle;
+                drawWheel(currentAngle);
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateSpin);
+                } else {
+                    const prizeIndex = getPrize(currentRotation);
+                    spinCount++;
+                    document.getElementById('spinCounter').textContent = spinCount;
+                    
+                    history.push({
+                        icon: prizes[prizeIndex].icon,
+                        title: prizes[prizeIndex].title,
+                        time: new Date().toLocaleTimeString()
+                    });
+                    document.getElementById('historyCount').textContent = history.length;
+                    
+                    showModal(prizeIndex);
+                    isSpinning = false;
+                    btn.disabled = false;
+                    btn.innerHTML = '<span class="emoji">🎰</span> Крутить!';
+                }
+            }
+
+            requestAnimationFrame(animateSpin);
+        }
+
+        // --- Показать модальное окно ---
+        function showModal(index) {
+            const prize = prizes[index];
+            const modal = document.getElementById('modal');
+            
+            // Убираем все специальные классы
+            modal.classList.remove('queen-mode', 'success-mode');
+            
+            // Специальный режим для королевы (индекс 9)
+            if (index === 9) {
+                modal.classList.add('queen-mode');
+            }
+            // Специальный режим для успеха (индекс 5)
+            else if (index === 5) {
+                modal.classList.add('success-mode');
+            }
+            
+            document.getElementById('modalIcon').textContent = prize.icon;
+            document.getElementById('modalTitle').innerHTML = prize.title;
+            document.getElementById('modalDesc').textContent = prize.desc;
+            
+            document.getElementById('modalOverlay').classList.add('show');
+            
+            // Разное количество конфетти для разных подарков
+            const confettiCount = index === 5 || index === 9 ? 120 : 80;
+            createConfetti(index, confettiCount);
+            createHeartBurst();
+        }
+
+        // --- Закрыть модальное окно ---
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+            document.getElementById('modal').classList.remove('queen-mode', 'success-mode');
+        }
+
+        // --- Закрыть и раскрутить снова ---
+        function closeModalAndSpin() {
+            closeModal();
+            setTimeout(() => {
+                spinWheel();
+            }, 300);
+        }
+
+        // --- Показать историю ---
+        function showHistory() {
+            const list = document.getElementById('historyList');
+            if (history.length === 0) {
+                list.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px 0;">Пока нет подарков 🎁</div>';
+            } else {
+                list.innerHTML = history.map((item, i) => 
+                    `<div style="display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                        <span style="font-size:20px;">${item.icon}</span>
+                        <span style="flex:1;">${item.title}</span>
+                        <span style="font-size:11px;color:rgba(255,255,255,0.3);">${item.time}</span>
+                        <span style="color:rgba(255,255,255,0.15);font-size:11px;">#${i+1}</span>
+                    </div>`
+                ).join('');
+            }
+            document.getElementById('historyOverlay').classList.add('show');
+        }
+
+        // --- Закрыть историю ---
+        function closeHistory() {
+            document.getElementById('historyOverlay').classList.remove('show');
+        }
+
+        // --- Конфетти ---
+        function createConfetti(index, count = 80) {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#ff6b6b', '#ffd93d', '#4ecdc4', '#45b7d1', '#f093fb', '#f5576c', '#ffd93d', '#6bcbff'];
+            const isQueen = index === 9;
+            const isSuccess = index === 5;
+            const goldColors = ['#ffd93d', '#f59e0b', '#ffaa00', '#ffcc00', '#ffe066'];
+            const successColors = ['#34d399', '#059669', '#6ee7b7', '#10b981', '#a7f3d0'];
+            
+            for (let i = 0; i < count; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                
+                if (isQueen) {
+                    confetti.style.backgroundColor = goldColors[Math.floor(Math.random() * goldColors.length)];
+                    confetti.style.boxShadow = '0 0 10px rgba(255, 215, 0, 0.5)';
+                } else if (isSuccess) {
+                    confetti.style.backgroundColor = successColors[Math.floor(Math.random() * successColors.length)];
+                    confetti.style.boxShadow = '0 0 10px rgba(52, 211, 153, 0.3)';
+                } else {
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                }
+                
+                confetti.style.width = (4 + Math.random() * 6) + 'px';
+                confetti.style.height = (4 + Math.random() * 6) + 'px';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+                confetti.style.animationDelay = Math.random() * 1.5 + 's';
+                
+                container.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 4500);
+            }
+        }
+
+        // --- Взрыв сердечек ---
+        function createHeartBurst() {
+            const container = document.getElementById('heartsBg');
+            const emojis = ['❤️', '💖', '💕', '💗', '💓', '🩷', '♥️', '💝', '✨', '🌟'];
+            const count = Math.min(25, Math.floor(window.innerWidth / 30));
+            
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-float';
+                heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = (10 + Math.random() * 80) + '%';
+                heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+                heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                heart.style.opacity = '0.3';
+                
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 7000);
+            }
+        }
+
+        // --- Фоновые сердечки ---
+        function createBackgroundHearts() {
+            const container = document.getElementById('heartsBg');
+            const emojis = ['❤️', '💖', '💕', '💗', '💓'];
+            const count = Math.min(12, Math.floor(window.innerWidth / 80));
+            
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-float';
+                heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (16 + Math.random() * 20) + 'px';
+                heart.style.animationDuration = (10 + Math.random() * 10) + 's';
+                heart.style.animationDelay = (Math.random() * 15) + 's';
+                heart.style.opacity = '0.08';
+                
+                container.appendChild(heart);
+            }
+        }
+
+        // --- Обработчики ---
+        document.getElementById('spinBtn').addEventListener('click', spinWheel);
+        canvas.addEventListener('click', spinWheel);
+        
+        document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+        document.getElementById('modalSpinBtn').addEventListener('click', closeModalAndSpin);
+        
+        document.getElementById('historyBtn').addEventListener('click', showHistory);
+        document.getElementById('historyCloseBtn').addEventListener('click', closeHistory);
+        document.getElementById('historyCloseBtn2').addEventListener('click', closeHistory);
+        
+        document.getElementById('modalOverlay').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('modalOverlay')) {
+                closeModal();
+            }
+        });
+        
+        document.getElementById('historyOverlay').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('historyOverlay')) {
+                closeHistory();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (document.getElementById('modalOverlay').classList.contains('show')) {
+                    closeModal();
+                }
+                if (document.getElementById('historyOverlay').classList.contains('show')) {
+                    closeHistory();
+                }
+            }
+            if (e.key === ' ' || e.key === 'Enter') {
+                if (!document.getElementById('modalOverlay').classList.contains('show') &&
+                    !document.getElementById('historyOverlay').classList.contains('show')) {
+                    spinWheel();
+                    e.preventDefault();
+                }
+            }
+        });
+
+        // --- Адаптация при ресайзе ---
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                setupCanvas();
+            }, 100);
+        });
+
+        // --- Инициализация ---
+        createStars();
+        setupCanvas();
+        createBackgroundHearts();
+
+        setTimeout(() => {
+            setupCanvas();
+        }, 100);
+
+        console.log('🎉 Поздравляем Люду с Днём Рождения!');
+        console.log('💎 "Успех" — специальное поздравление об успехе!');
+        console.log('👑 "Королева" — королевский режим!');
+        console.log('💖 Пусть всё сбудется!');
+    </script>
+</body>
+</html>
